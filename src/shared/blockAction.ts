@@ -1,4 +1,5 @@
 import type { BlockAction } from './keywordStore'
+import { getUiStrings } from './i18n'
 
 const BLOCKED_ATTR = 'data-news-blocker-hidden'
 const PLACEHOLDER_ATTR = 'data-news-blocker-placeholder'
@@ -50,6 +51,7 @@ export const applyBlockAction = (element: HTMLElement, action: BlockAction): voi
 
   if (action === 'emoji') {
     const id = ensureTargetId(element)
+    const ui = getUiStrings().blockAction
     element.setAttribute(ORIGINAL_DISPLAY, element.style.display || '')
     element.style.setProperty('display', 'none', 'important')
 
@@ -65,7 +67,7 @@ export const applyBlockAction = (element: HTMLElement, action: BlockAction): voi
     placeholder.style.display = 'flex'
     placeholder.style.alignItems = 'center'
     placeholder.style.gap = '8px'
-    placeholder.innerHTML = '<span aria-hidden="true">🧱</span><span>Blocked content</span>'
+    placeholder.innerHTML = `<span aria-hidden="true">🧱</span><span>${ui.blockedContent}</span>`
 
     element.insertAdjacentElement('beforebegin', placeholder)
   }

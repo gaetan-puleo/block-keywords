@@ -10,12 +10,14 @@ import {
   setEnabled,
 } from '@/shared/keywordStore'
 import './App.css'
+import { getUiStrings } from '@/shared/i18n'
 
 export default function App() {
   const [value, setValue] = useState('')
   const [status, setStatus] = useState('')
   const [enabled, setEnabledState] = useState(true)
   const [blockAction, setBlockActionState] = useState('hide')
+  const ui = getUiStrings().popup
 
   useEffect(() => {
     const loadSettings = async () => {
@@ -32,7 +34,7 @@ export default function App() {
   const handleAdd = async () => {
     const trimmed = value.trim()
     if (!trimmed) {
-      setStatus('Empty input')
+      setStatus(ui.statusEmpty)
       return
     }
 
@@ -41,7 +43,7 @@ export default function App() {
     const exists = current.includes(normalized)
 
     await addKeyword(trimmed)
-    setStatus(exists ? 'Already exists' : 'Added')
+    setStatus(exists ? ui.statusExists : ui.statusAdded)
     setValue('')
   }
 
@@ -63,12 +65,12 @@ export default function App() {
   return (
     <div className="popup">
       <header className="popup-header">
-        <div className="popup-title">News Blocker</div>
-        <div className="popup-subtitle">Quick add keyword</div>
+        <div className="popup-title">{ui.title}</div>
+        <div className="popup-subtitle">{ui.subtitle}</div>
       </header>
 
       <label className="toggle-row" htmlFor="toggle-enabled">
-        <span>Blocking enabled</span>
+        <span>{ui.blockingEnabled}</span>
         <input
           id="toggle-enabled"
           className="toggle-input"
@@ -80,20 +82,20 @@ export default function App() {
       </label>
 
       <div className="popup-row">
-        <span>Blocking style</span>
+        <span>{ui.blockingStyle}</span>
         <select
           className="popup-select"
           value={blockAction}
           onChange={(event) => handleActionChange(event.target.value)}
         >
-          <option value="hide">Hide</option>
-          <option value="blur">Blur</option>
-          <option value="emoji">Emoji block</option>
+          <option value="hide">{ui.hide}</option>
+          <option value="blur">{ui.blur}</option>
+          <option value="emoji">{ui.emoji}</option>
         </select>
       </div>
 
       <label className="popup-label" htmlFor="keyword-input">
-        Keyword or phrase
+        {ui.keywordLabel}
       </label>
       <input
         id="keyword-input"
@@ -101,15 +103,15 @@ export default function App() {
         type="text"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        placeholder="e.g. breaking news"
+        placeholder={ui.keywordPlaceholder}
       />
 
       <div className="popup-actions">
         <button className="primary-button" onClick={handleAdd} disabled={!value.trim()}>
-          Add
+          {ui.add}
         </button>
         <button className="link-button" onClick={openSettings}>
-          Open settings
+          {ui.openSettings}
         </button>
       </div>
 
